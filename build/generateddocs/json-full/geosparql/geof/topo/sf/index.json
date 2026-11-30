@@ -1,0 +1,113 @@
+
+
+{
+  "itemIdentifier": "ogc.geosparql.geof.topo.sf",
+  "$schema": "metaschema.yaml",
+  "name": "GeoSPARQL Topological Query Functions: Simple Features",
+  "highlighted": true,
+  "abstract": "Simple Feature Topological Query Functions",
+  "status": "under-development",
+  "dateTimeAddition": "2023-04-05T00:00:00Z",
+  "itemClass": "model",
+  "register": "geosparql",
+  "version": "0.1",
+  "dateOfLastChange": "2026-11-30",
+  "sources": [
+    {
+      "title": "Sample source document",
+      "link": "https://example.com/sources/1"
+    }
+  ],
+  "maturity": "mature",
+  "scope": "unstable",
+  "tags": [
+    "is3D"
+  ],
+  "superBBlock": false,
+  "group": "GeoSPARQL Functions",
+  "shaclShapes": {
+    "ogc.geosparql.geof.topo.sf": [
+      "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/rules.shacl"
+    ]
+  },
+  "sourceFiles": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/",
+  "validationPassed": false,
+  "testOutputs": "https://github.com/opengeospatial/ogc-geosparql/blob/13buildingblocks/build/tests/geosparql/geof/topo/sf/",
+  "examples": [
+    {
+      "title": "Usage example of geof:sfEquals: SPARQL Query and sample data",
+      "content": "A geometry should be equal to itself. The SPARQL query tests this equality relationship using the function geof:sfEquals",
+      "snippets": [
+        {
+          "language": "sparql",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/examples/sfEquals.rq",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/geof/topo/sf/example_1_1.sparql",
+          "sizeBytes": 322,
+          "code": "PREFIX geo: <http://www.opengis.net/ont/geosparql#>\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\n\nASK\nWHERE {\n    ?f geo:sfEquals ?f2 .\n    ?f geo:hasGeometry ?fgeom . ?fgeom geo:asWKT ?fgwkt .\n    ?f2 geo:hasGeometry ?f2geom . ?f2geom geo:asWKT ?f2gwkt .\n    FILTER (geof:sfEquals(?fgwkt,?f2gwkt)=true)\n}"
+        },
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/examples/sfEquals.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/geof/topo/sf/example_1_2.ttl",
+          "sizeBytes": 507,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\n\nex:MyPlace\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\n  geo:hasGeometry ex:MyPlaceGeom ;\n  geo:sfEquals ex:MyPlace .\n\nex:MyPlaceGeom\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral ."
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Usage example of geof:sfDisjoint: SPARQL Query and sample data",
+      "content": "Two disjoint geometries. The SPARQL query tests their disjointness using the function geof:sfDisjoint",
+      "snippets": [
+        {
+          "language": "sparql",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/examples/sfDisjoint.rq",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/geof/topo/sf/example_2_1.sparql",
+          "sizeBytes": 335,
+          "code": "PREFIX geo: <http://www.opengis.net/ont/geosparql#>\r\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\r\n\r\nASK\r\nWHERE {\r\n    ?f geo:sfDisjoint ?f2 .\r\n    ?f geo:hasGeometry ?fgeom . ?fgeom geo:asWKT ?fgwkt .\r\n    ?f2 geo:hasGeometry ?f2geom . ?f2geom geo:asWKT ?f2gwkt .\r\n    FILTER (geof:sfDisjoint(?fgwkt,?f2gwkt)=true)\r\n}"
+        },
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/examples/sfDisjoint.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/geof/topo/sf/example_2_2.ttl",
+          "sizeBytes": 1001,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix geov: <http://www.opengis.net/def/geosparql/validator/> .\r\n\r\nex:MyPlace\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:sfDisjoint ex:MyPlace2 .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlace2Geom ;\r\n  geo:sfDisjoint ex:MyPlace .\r\n\r\nex:MyPlace2Geom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral  ."
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Usage example of geof:sfCrosses: SPARQL Query and sample data",
+      "content": "Two disjoint geometries. The SPARQL query tests the crosses relation using the function geof:sfCrosses",
+      "snippets": [
+        {
+          "language": "sparql",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/examples/sfCrosses.rq",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/geof/topo/sf/example_3_1.sparql",
+          "sizeBytes": 333,
+          "code": "PREFIX geo: <http://www.opengis.net/ont/geosparql#>\r\nPREFIX geof: <http://www.opengis.net/def/function/geosparql/>\r\n\r\nASK\r\nWHERE {\r\n    ?f geo:sfCrosses ?f2 .\r\n    ?f geo:hasGeometry ?fgeom . ?fgeom geo:asWKT ?fgwkt .\r\n    ?f2 geo:hasGeometry ?f2geom . ?f2geom geo:asWKT ?f2gwkt .\r\n    FILTER (geof:sfCrosses(?fgwkt,?f2gwkt)=true)\r\n}"
+        },
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/geof/topo/sf/examples/sfCrosses.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/geof/topo/sf/example_3_2.ttl",
+          "sizeBytes": 781,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlaceGeom ; .\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2 rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlace2Geom ;\r\n     geo:sfCrosses ex:MyPlace .\r\n\r\nex:MyPlace2Geom rdf:type sf:LineString ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> LineString(-83.4 34.0, -83.3 34.3)\"^^geo:wktLiteral ."
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    }
+  ],
+  "examplePrefixes": {
+    "mynamespace": "https://example.com/dataset/geo-demo/"
+  },
+  "annotatedSchema": null,
+  "gitRepository": "https://github.com/opengeospatial/ogc-geosparql",
+  "gitPath": "_sources/geof/topo/sf"
+}

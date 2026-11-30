@@ -1,0 +1,218 @@
+
+
+{
+  "itemIdentifier": "ogc.geosparql.vocabulary.properties.topology.sf",
+  "$schema": "metaschema.yaml",
+  "name": "GeoSPARQL Topology: Simple Feature Properties",
+  "highlighted": true,
+  "abstract": "Properties which can be used to describe the topology of geometries using Simple Features relations",
+  "status": "under-development",
+  "dateTimeAddition": "2023-04-05T00:00:00Z",
+  "itemClass": "model",
+  "register": "geosparql",
+  "version": "0.1",
+  "dateOfLastChange": "2026-11-30",
+  "sources": [
+    {
+      "title": "Spec section",
+      "link": "https://opengeospatial.github.io/ogc-geosparql/geosparql11/document.html"
+    }
+  ],
+  "maturity": "mature",
+  "scope": "unstable",
+  "tags": [
+    "geof"
+  ],
+  "superBBlock": false,
+  "group": "GeoSPARQL Topology Simple Features Properties",
+  "shaclShapes": {
+    "ogc.geosparql.vocabulary.properties.topology.sf": [
+      "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/rules.shacl"
+    ]
+  },
+  "sourceFiles": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/",
+  "validationPassed": false,
+  "testOutputs": "https://github.com/opengeospatial/ogc-geosparql/blob/13buildingblocks/build/tests/geosparql/vocabulary/properties/topology/sf/",
+  "examples": [
+    {
+      "title": "sfEquals relation example",
+      "content": "A feature is related to itself using the geo:sfEquals relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfEquals.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_1_1.ttl",
+          "sizeBytes": 517,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\nex:MyPlace\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:sfEquals ex:MyPlace .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfEquals.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_1_2.geojson",
+          "sizeBytes": 590,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\":[\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.2, 34.3], \r\n                    [-83.0, 34.3], [-83.0, 34.5], \r\n                    [-83.2, 34.5], [-83.2, 34.3]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"MyPlace\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_1_2.jsonld",
+          "sizeBytes": 875,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.2,\n              34.3\n            ],\n            [\n              -83.0,\n              34.3\n            ],\n            [\n              -83.0,\n              34.5\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.2,\n              34.3\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"MyPlace\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "sfDisjoint relation example",
+      "content": "A feature is related to another feature using the geo:sfDisjoint relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfDisjoint.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_2_1.ttl",
+          "sizeBytes": 934,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\nex:MyPlace\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:sfDisjoint ex:MyPlace2 .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlace2Geom ;\r\n  geo:sfDisjoint ex:MyPlace .\r\n\r\nex:MyPlace2Geom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral  ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfDisjoint.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_2_2.geojson",
+          "sizeBytes": 1129,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\":[\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.4, 34.1], [-83.4, 34.3], \r\n                    [-83.6, 34.3], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"BExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    },\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.2, 34.3], \r\n                    [-83.0, 34.3], [-83.0, 34.5], \r\n                    [-83.2, 34.5], [-83.2, 34.3]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"CExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_2_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.4,\n              34.1\n            ],\n            [\n              -83.4,\n              34.3\n            ],\n            [\n              -83.6,\n              34.3\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.2,\n              34.3\n            ],\n            [\n              -83.0,\n              34.3\n            ],\n            [\n              -83.0,\n              34.5\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.2,\n              34.3\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"CExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "sfWithin and sfContains relation example",
+      "content": "A feature is related to another feature using the geo:sfWithin and geo:sfContains relations.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfWithinContains.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_3_1.ttl",
+          "sizeBytes": 1040,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\n\r\nex:MyPlace\r\n  a <http://example.org/ApplicationSchema#PlaceOfInterest>, <http://www.opengis.net/ont/geosparql#Feature>, <http://www.opengis.net/ont/geosparql#SpatialObject> ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:sfContains ex:MyPlace2 .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlace2Geom ;\r\n  geo:sfWithin ex:MyPlace .\r\n\r\nex:MyPlace2Geom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral  ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfWithinContains.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_3_2.geojson",
+          "sizeBytes": 1510,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.2, 34.1], [-83.2, 34.5], \r\n                    [-83.6, 34.5], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false,\r\n                     \"geo:isSimple\": true,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    },    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.4, 34.1], [-83.4, 34.3], \r\n                    [-83.6, 34.3], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"BExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }, \r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Point\",\r\n      \"coordinates\": [-83.5, 34.2]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"BPointGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:isEmpty\": false,\r\n                     \"geo:isSimple\": true,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }  \r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_3_2.jsonld",
+          "sizeBytes": 1958,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.4,\n              34.1\n            ],\n            [\n              -83.4,\n              34.3\n            ],\n            [\n              -83.6,\n              34.3\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          -83.5,\n          34.2\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BPointGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "sfIntersects and sfOverlaps relation example",
+      "content": "A feature is related to another feature using the geo:sfIntersects and geo:sfOverlaps relations.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfWithinContains.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_4_1.ttl",
+          "sizeBytes": 1040,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\n\r\nex:MyPlace\r\n  a <http://example.org/ApplicationSchema#PlaceOfInterest>, <http://www.opengis.net/ont/geosparql#Feature>, <http://www.opengis.net/ont/geosparql#SpatialObject> ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:sfContains ex:MyPlace2 .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlace2Geom ;\r\n  geo:sfWithin ex:MyPlace .\r\n\r\nex:MyPlace2Geom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral  ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfWithinContains.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_4_2.geojson",
+          "sizeBytes": 1510,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.2, 34.1], [-83.2, 34.5], \r\n                    [-83.6, 34.5], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false,\r\n                     \"geo:isSimple\": true,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    },    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.4, 34.1], [-83.4, 34.3], \r\n                    [-83.6, 34.3], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"BExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }, \r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Point\",\r\n      \"coordinates\": [-83.5, 34.2]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"BPointGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:isEmpty\": false,\r\n                     \"geo:isSimple\": true,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }  \r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_4_2.jsonld",
+          "sizeBytes": 1958,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.4,\n              34.1\n            ],\n            [\n              -83.4,\n              34.3\n            ],\n            [\n              -83.6,\n              34.3\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          -83.5,\n          34.2\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BPointGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "sfTouches relation example",
+      "content": "A feature is related to another feature using the geo:sfTouches relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfTouches.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_5_1.ttl",
+          "sizeBytes": 1007,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\nex:MyPlace\r\n  a <http://example.org/ApplicationSchema#PlaceOfInterest>, <http://www.opengis.net/ont/geosparql#Feature>, <http://www.opengis.net/ont/geosparql#SpatialObject> ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:sfTouches ex:MyPlace2 .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlace2Geom .\r\n\r\nex:MyPlace2Geom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfTouches.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_5_2.geojson",
+          "sizeBytes": 1129,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.2, 34.1], [-83.2, 34.5], \r\n                    [-83.6, 34.5], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false,\r\n                     \"geo:isSimple\": true,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }, \r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.2, 34.3], \r\n                    [-83.0, 34.3], [-83.0, 34.5], \r\n                    [-83.2, 34.5], [-83.2, 34.3]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"CExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_5_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.2,\n              34.3\n            ],\n            [\n              -83.0,\n              34.3\n            ],\n            [\n              -83.0,\n              34.5\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.2,\n              34.3\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"CExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "sfCrosses relation example",
+      "content": "A feature is related to another feature using the geo:sfCrosses relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfCrosses.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_6_1.ttl",
+          "sizeBytes": 781,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlaceGeom ; .\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2 rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlace2Geom ;\r\n     geo:sfCrosses ex:MyPlace .\r\n\r\nex:MyPlace2Geom rdf:type sf:LineString ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> LineString(-83.4 34.0, -83.3 34.3)\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/sf/examples/sfCrosses.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_6_2.geojson",
+          "sizeBytes": 1078,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\":[\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.2, 34.1], [-83.2, 34.5], \r\n                    [-83.6, 34.5], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false,\r\n                     \"geo:isSimple\": true,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    },  \r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"LineString\",\r\n      \"coordinates\": [[-83.4, 34.0], \r\n                    [-83.3, 34.3]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"EExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2                \r\n                    }\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/sf/example_6_2.jsonld",
+          "sizeBytes": 1357,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"LineString\",\n        \"coordinates\": [\n          [\n            -83.4,\n            34.0\n          ],\n          [\n            -83.3,\n            34.3\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"EExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    }
+  ],
+  "examplePrefixes": {
+    "mynamespace": "https://example.com/dataset/geo-demo/"
+  },
+  "annotatedSchema": null,
+  "gitRepository": "https://github.com/opengeospatial/ogc-geosparql",
+  "gitPath": "_sources/vocabulary/properties/topology/sf"
+}

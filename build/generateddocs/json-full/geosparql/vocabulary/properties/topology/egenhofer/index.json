@@ -1,0 +1,247 @@
+
+
+{
+  "itemIdentifier": "ogc.geosparql.vocabulary.properties.topology.egenhofer",
+  "$schema": "metaschema.yaml",
+  "name": "GeoSPARQL Topology: Egenhofer Properties",
+  "highlighted": false,
+  "abstract": "Properties which can be used to describe the topology of geometries using RCC8 relations",
+  "status": "under-development",
+  "dateTimeAddition": "2023-04-05T00:00:00Z",
+  "itemClass": "model",
+  "register": "geosparql",
+  "version": "0.1",
+  "dateOfLastChange": "2026-11-30",
+  "sources": [
+    {
+      "title": "Spec section",
+      "link": "https://opengeospatial.github.io/ogc-geosparql/geosparql11/document.html"
+    }
+  ],
+  "maturity": "mature",
+  "scope": "unstable",
+  "tags": [
+    "geof"
+  ],
+  "superBBlock": false,
+  "group": "GeoSPARQL Topology Egenhofer Properties",
+  "shaclShapes": {
+    "ogc.geosparql.vocabulary.properties.topology.egenhofer": [
+      "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/rules.shacl"
+    ]
+  },
+  "sourceFiles": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/",
+  "validationPassed": false,
+  "testOutputs": "https://github.com/opengeospatial/ogc-geosparql/blob/13buildingblocks/build/tests/geosparql/vocabulary/properties/topology/egenhofer/",
+  "examples": [
+    {
+      "title": "Equals relation example",
+      "content": "A feature is related to itself using the geo:ehEquals relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehEquals.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_1_1.ttl",
+          "sizeBytes": 517,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\nex:MyPlace\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:ehEquals ex:MyPlace .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehEquals.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_1_2.geojson",
+          "sizeBytes": 590,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\":[\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.2, 34.3], \r\n                    [-83.0, 34.3], [-83.0, 34.5], \r\n                    [-83.2, 34.5], [-83.2, 34.3]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"MyPlace\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_1_2.jsonld",
+          "sizeBytes": 875,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.2,\n              34.3\n            ],\n            [\n              -83.0,\n              34.3\n            ],\n            [\n              -83.0,\n              34.5\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.2,\n              34.3\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"MyPlace\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Disjoint relation example",
+      "content": "A feature is related to another feature using the geo:ehDisjoint relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehDisjoint.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_2_1.ttl",
+          "sizeBytes": 936,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n\r\nex:MyPlace\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlaceGeom ;\r\n  geo:ehDisjoint ex:MyPlace2 .\r\n\r\nex:MyPlaceGeom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral .\r\n\r\n\r\nex:MyPlace2\r\n  a ex:PlaceOfInterest, geo:Feature, geo:SpatialObject ;\r\n  geo:hasGeometry ex:MyPlace2Geom ;\r\n  geo:ehDisjoint ex:MyPlace .\r\n\r\nex:MyPlace2Geom\r\n  a <http://www.opengis.net/ont/sf#Polygon>, geo:Geometry, <http://www.opengis.net/ont/gml#Polygon> ;\r\n  geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral  ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehDisjoint.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_2_2.geojson",
+          "sizeBytes": 1129,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\":[\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.6,34.1], \r\n                    [-83.4, 34.1], [-83.4, 34.3], \r\n                    [-83.6, 34.3], [-83.6, 34.1]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"BExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    },\r\n    { \"type\": \"Feature\",\r\n      \"geometry\": { \"type\": \"Polygon\",\r\n      \"coordinates\": [[[-83.2, 34.3], \r\n                    [-83.0, 34.3], [-83.0, 34.5], \r\n                    [-83.2, 34.5], [-83.2, 34.3]]]\r\n        },\r\n       \"properties\":{\"rdfs:label\":\"CExactGeom\",\r\n                     \"geo:coordinateDimension\": 2 ,\r\n                     \"geo:dimension\": 2 ,\r\n                     \"geo:isEmpty\": false ,\r\n                     \"geo:isSimple\": true ,\r\n                     \"geo:spatialDimension\": 2 \r\n                    }\r\n    }\r\n  ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_2_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.4,\n              34.1\n            ],\n            [\n              -83.4,\n              34.3\n            ],\n            [\n              -83.6,\n              34.3\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.2,\n              34.3\n            ],\n            [\n              -83.0,\n              34.3\n            ],\n            [\n              -83.0,\n              34.5\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.2,\n              34.3\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"CExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Covers/CoveredBy relation example",
+      "content": "A feature is related to another feature using the geo:ehCovers relation. The inverse relation geo:ehCoveredBy is placed on the other feature.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehCovers.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_3_1.ttl",
+          "sizeBytes": 839,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace rdf:type geo:Feature  ;\r\n     geo:ehCovers ex:MyPlace2 ;\r\n     geo:hasGeometry ex:MyPlaceGeom .\r\n\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n    geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2 rdf:type geo:Feature ;\r\n     geo:ehCoveredBy ex:MyPlace ;\r\n     geo:hasGeometry ex:MyPlace2Geom .\r\n\r\nex:MyPlace2Geom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehCovers.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_3_2.geojson",
+          "sizeBytes": 1211,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.2, 34.1], [-83.2, 34.5], \r\n                        [-83.6, 34.5], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false,\r\n                        \"geo:isSimple\": true,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        },    { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.4, 34.1], [-83.4, 34.3], \r\n                        [-83.6, 34.3], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"BExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false ,\r\n                        \"geo:isSimple\": true ,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        }\r\n    ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_3_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.4,\n              34.1\n            ],\n            [\n              -83.4,\n              34.3\n            ],\n            [\n              -83.6,\n              34.3\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Contains relation example",
+      "content": "A feature is related to another feature using the geo:ehContains relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehContains.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_4_1.ttl",
+          "sizeBytes": 804,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace rdf:type geo:Feature  ;\r\n     geo:ehContains ex:MyPlace2 ;\r\n     geo:hasGeometry ex:MyPlaceGeom .\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n    geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2 rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlace2Geom .\r\n\r\nex:MyPlace2Geom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.4 34.1, -83.4 34.3, -83.6 34.3, -83.6 34.1))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehContains.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_4_2.geojson",
+          "sizeBytes": 1211,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.2, 34.1], [-83.2, 34.5], \r\n                        [-83.6, 34.5], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false,\r\n                        \"geo:isSimple\": true,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        },    { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.4, 34.1], [-83.4, 34.3], \r\n                        [-83.6, 34.3], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"BExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false ,\r\n                        \"geo:isSimple\": true ,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        }\r\n    ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_4_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.4,\n              34.1\n            ],\n            [\n              -83.4,\n              34.3\n            ],\n            [\n              -83.6,\n              34.3\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"BExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Inside relation example",
+      "content": "A feature is related to another feature using the geo:ehInside relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehInside.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_5_1.ttl",
+          "sizeBytes": 748,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace2 rdf:type geo:Feature  ;\r\n     geo:ehInside ex:MyPlace ;\r\n     geo:hasGeometry ex:MyPlaceGeom2 .\r\n\r\nex:MyPlace2Geom rdf:type sf:Point ;\r\n    geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Point(-83.4 34.4)\"^^geo:wktLiteral .\r\n\r\nex:MyPlace rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlace2Geom .\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehInside.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_5_2.geojson",
+          "sizeBytes": 1105,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n    \"features\": [\r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.2, 34.1], [-83.2, 34.5], \r\n                        [-83.6, 34.5], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false,\r\n                        \"geo:isSimple\": true,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        },\r\n            { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Point\",\r\n        \"coordinates\": [-83.4, 34.4]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"FExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false ,\r\n                        \"geo:isSimple\": true ,\r\n                        \"geo:spatialDimension\": 2\r\n                        }\r\n        }\r\n    ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_5_2.jsonld",
+          "sizeBytes": 1263,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          -83.4,\n          34.4\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"FExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Meet relation example",
+      "content": "A feature is related to another feature using the geo:ehMeet relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehMeet.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_6_1.ttl",
+          "sizeBytes": 800,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace rdf:type geo:Feature  ;\r\n     geo:ehMeet ex:MyPlace2 ;\r\n     geo:hasGeometry ex:MyPlaceGeom .\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n    geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2 rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlace2Geom .\r\n\r\nex:MyPlace2Geom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.2 34.3, -83.0 34.3, -83.0 34.5, -83.2 34.5, -83.2 34.3))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehMeet.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_6_2.geojson",
+          "sizeBytes": 1220,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.2, 34.1], [-83.2, 34.5], \r\n                        [-83.6, 34.5], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false,\r\n                        \"geo:isSimple\": true,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        }, \r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.2, 34.3], \r\n                        [-83.0, 34.3], [-83.0, 34.5], \r\n                        [-83.2, 34.5], [-83.2, 34.3]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"CExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false ,\r\n                        \"geo:isSimple\": true ,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        } \r\n    ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_6_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.2,\n              34.3\n            ],\n            [\n              -83.0,\n              34.3\n            ],\n            [\n              -83.0,\n              34.5\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.2,\n              34.3\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"CExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    },
+    {
+      "title": "Overlap relation example",
+      "content": "A feature is related to another feature using the geo:ehOverlap relation.",
+      "snippets": [
+        {
+          "language": "ttl",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehOverlap.ttl",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_7_1.ttl",
+          "sizeBytes": 803,
+          "code": "@prefix ex: <http://example.org/ApplicationSchema#> .\r\n@prefix geo: <http://www.opengis.net/ont/geosparql#> .\r\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n@prefix sf: <http://www.opengis.net/ont/sf#> .\r\n\r\nex:MyPlace rdf:type geo:Feature  ;\r\n     geo:ehOverlap ex:MyPlace2 ;\r\n     geo:hasGeometry ex:MyPlaceGeom .\r\n\r\nex:MyPlaceGeom rdf:type sf:Polygon ;\r\n    geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.6 34.1, -83.2 34.1, -83.2 34.5, -83.6 34.5, -83.6 34.1))\"^^geo:wktLiteral .\r\n\r\nex:MyPlace2 rdf:type geo:Feature ;\r\n     geo:hasGeometry ex:MyPlace2Geom .\r\n\r\nex:MyPlace2Geom rdf:type sf:Polygon ;\r\n              geo:asWKT \"<http://www.opengis.net/def/crs/OGC/1.3/CRS84> Polygon((-83.3 34.0, -83.1 34.0, -83.1 34.2, -83.3 34.2, -83.3 34.0))\"^^geo:wktLiteral ."
+        },
+        {
+          "language": "geojson",
+          "ref": "https://opengeospatial.github.io/ogc-geosparql/_sources/vocabulary/properties/topology/egenhofer/examples/ehOverlap.geojson",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_7_2.geojson",
+          "sizeBytes": 1218,
+          "code": "{\r\n  \"type\": \"FeatureCollection\",\r\n  \"features\": [\r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.6,34.1], \r\n                        [-83.2, 34.1], [-83.2, 34.5], \r\n                        [-83.6, 34.5], [-83.6, 34.1]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"AExactGeom\",\r\n                        \"geo:coordinateDimension\": 2 ,\r\n                        \"geo:dimension\": 2 ,\r\n                        \"geo:isEmpty\": false,\r\n                        \"geo:isSimple\": true,\r\n                        \"geo:spatialDimension\": 2 \r\n                        }\r\n        },\r\n        { \"type\": \"Feature\",\r\n        \"geometry\": { \"type\": \"Polygon\",\r\n        \"coordinates\": [[[-83.3, 34.0], \r\n                        [-83.1, 34.0], [-83.1, 34.2], \r\n                        [-83.3, 34.2], [-83.3, 34.0]]]\r\n            },\r\n        \"properties\":{\"rdfs:label\":\"DExactGeom\",\r\n                        \"geo:coordinateDimension\": 2,\r\n                        \"geo:dimension\": 2,\r\n                        \"geo:isEmpty\": false,\r\n                        \"geo:isSimple\": true,\r\n                        \"geo:spatialDimension\":2      \r\n                        }\r\n        }\r\n    ]\r\n}"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://opengeospatial.github.io/ogc-geosparql/build/tests/geosparql/vocabulary/properties/topology/egenhofer/example_7_2.jsonld",
+          "sizeBytes": 1601,
+          "code": "{\n  \"@context\": [\n    {\n      \"mynamespace\": \"https://example.com/dataset/geo-demo/\"\n    },\n    {}\n  ],\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.6,\n              34.1\n            ],\n            [\n              -83.2,\n              34.1\n            ],\n            [\n              -83.2,\n              34.5\n            ],\n            [\n              -83.6,\n              34.5\n            ],\n            [\n              -83.6,\n              34.1\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"AExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          [\n            [\n              -83.3,\n              34.0\n            ],\n            [\n              -83.1,\n              34.0\n            ],\n            [\n              -83.1,\n              34.2\n            ],\n            [\n              -83.3,\n              34.2\n            ],\n            [\n              -83.3,\n              34.0\n            ]\n          ]\n        ]\n      },\n      \"properties\": {\n        \"rdfs:label\": \"DExactGeom\",\n        \"geo:coordinateDimension\": 2,\n        \"geo:dimension\": 2,\n        \"geo:isEmpty\": false,\n        \"geo:isSimple\": true,\n        \"geo:spatialDimension\": 2\n      }\n    }\n  ]\n}"
+        }
+      ],
+      "prefixes": {
+        "mynamespace": "https://example.com/dataset/geo-demo/"
+      }
+    }
+  ],
+  "examplePrefixes": {
+    "mynamespace": "https://example.com/dataset/geo-demo/"
+  },
+  "annotatedSchema": null,
+  "gitRepository": "https://github.com/opengeospatial/ogc-geosparql",
+  "gitPath": "_sources/vocabulary/properties/topology/egenhofer"
+}
