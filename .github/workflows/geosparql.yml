@@ -21,36 +21,25 @@ jobs:
 
       - name: Build specification doc using Metanorma
         run: |
-          # 1. Build the standard official OGC HTML version
+          # 1. Build the official OGC HTML version cleanly (runs only once)
           docker run --rm \
             -v "$PWD/geosparql-next/spec:/metanorma" \
             -w /metanorma \
             metanorma/metanorma \
             metanorma compile --agree-to-terms -t ogc -x html document.adoc
 
-          # 2. Create a temporary wrapper to inject mobile CSS and JS
-          cat << 'EOF' > geosparql-next/spec/mobile-build.adoc
-          :htmlstylesheet-override: mobile.css
-          :scripts-override: mobile-toc.js
-          include::document.adoc[]
-          EOF
-
-          # 3. Build the mobile HTML version
-          docker run --rm \
-            -v "$PWD/geosparql-next/spec:/metanorma" \
-            -w /metanorma \
-            metanorma/metanorma \
-            metanorma compile --agree-to-terms -t ogc -x html mobile-build.adoc
-
-          # 4. Copy both HTML files and mobile assets to the site output directory
+          # 2. Prepare output directory and copy the standard desktop version
           mkdir -p site/geosparql-next
           cp geosparql-next/spec/document.html site/geosparql-next/spec.html
-          cp geosparql-next/spec/mobile-build.html site/geosparql-next/spec-mobile.html
+
+          # 3. Create the mobile version by injecting mobile.css into <head> and mobile-toc.js before </body>
+          cp geosparql-next/spec/document.html site/geosparql-next/spec-mobile.html
+          sed -i 's|</head>|<link rel="stylesheet" href="mobile.css"></head>|' site/geosparql-next/spec-mobile.html
+          sed -i 's|</body>|<script src="mobile-toc.js"></script></body>|' site/geosparql-next/spec-mobile.html
+
+          # 4. Copy the mobile CSS and JS assets alongside spec-mobile.html
           cp geosparql-next/spec/mobile.css site/geosparql-next/mobile.css
           cp geosparql-next/spec/mobile-toc.js site/geosparql-next/mobile-toc.js
-
-          # 5. Clean up temporary wrapper artifacts so the repo stays clean
-          rm -f geosparql-next/spec/mobile-build.*
 
       - name: Set up Python
         uses: actions/setup-python@v5
