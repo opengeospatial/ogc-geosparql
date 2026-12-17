@@ -1,0 +1,64 @@
+/* Hide mobile toggle button on desktop */
+#mobile-toc-toggle {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+  /* 1. Sticky mobile ToC bar */
+  #mobile-toc-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: #004f80; /* OGC brand blue */
+    color: #ffffff;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  #mobile-toc-toggle .toc-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  #mobile-toc-toggle.active .toc-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* 2. Collapsed state by default on mobile */
+  #toc {
+    display: none !important;
+    position: sticky !important;
+    top: 3rem !important; /* Sits directly below the sticky toggle bar */
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+    z-index: 999;
+    background-color: #f8f9fa !important;
+    border-right: none !important;
+    border-bottom: 2px solid #004f80 !important;
+    padding: 1rem !important;
+    box-sizing: border-box;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  /* 3. Expanded state when toggled */
+  #toc.is-open {
+    display: block !important;
+  }
+
+  /* 4. Increase touch target padding for ToC links */
+  #toc li a {
+    display: block;
+    padding: 0.4rem 0;
+  }
+}
