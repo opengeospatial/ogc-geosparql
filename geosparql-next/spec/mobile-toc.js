@@ -1,26 +1,34 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const toc = document.getElementById("toc");
-  if (!toc) return;
+  // Find Metanorma's ToC container across different OGC template versions
+  const toc =
+    document.getElementById("toc") ||
+    document.querySelector("nav#toc") ||
+    document.querySelector(".toc") ||
+    document.querySelector("[id*='toc']");
 
-  // 1. Create the toggle button
+  // Create the sticky toggle button at the very top of <body>
   const toggleBtn = document.createElement("button");
   toggleBtn.id = "mobile-toc-toggle";
   toggleBtn.type = "button";
   toggleBtn.setAttribute("aria-expanded", "false");
-  toggleBtn.setAttribute("aria-controls", "toc");
-  toggleBtn.innerHTML = '<span>☰ Table of Contents</span><span class="toc-arrow">▼</span>';
+  toggleBtn.innerHTML =
+    '<span>☰ Table of Contents</span><span class="toc-arrow">▼</span>';
 
-  // 2. Insert button right before #toc
-  toc.parentNode.insertBefore(toggleBtn, toc);
+  document.body.insertBefore(toggleBtn, document.body.firstChild);
 
-  // 3. Toggle drawer state on click
+  if (!toc) {
+    toggleBtn.style.display = "none";
+    return;
+  }
+
+  // Toggle drawer open/closed
   toggleBtn.addEventListener("click", function () {
     const isOpen = toc.classList.toggle("is-open");
     toggleBtn.classList.toggle("active", isOpen);
     toggleBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // 4. Auto-close drawer when a ToC link is tapped on mobile
+  // Auto-close drawer when tapping any link inside the ToC
   toc.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () {
       if (window.innerWidth <= 768) {

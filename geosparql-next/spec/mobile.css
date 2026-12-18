@@ -5,22 +5,50 @@
 
 @media screen and (max-width: 768px) {
 
-  /* 1. Sticky mobile ToC bar */
+  /* 1. Prevent Android Chrome font boosting & scale text down cleanly */
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-size: 14px !important;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    overflow-x: hidden;
+  }
+
+  main,
+  #content,
+  .main-section,
+  div.document {
+    margin-left: 0 !important;
+    padding: 0.85rem !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* 2. Sticky top ToC bar */
   #mobile-toc-toggle {
-    display: flex;
+    display: flex !important;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 10000;
     width: 100%;
-    padding: 0.85rem 1rem;
-    background-color: #004f80; /* OGC brand blue */
+    height: 44px;
+    padding: 0 1rem;
+    background-color: #004f80;
     color: #ffffff;
     border: none;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
+    box-sizing: border-box;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
   }
 
@@ -32,33 +60,90 @@
     transform: rotate(180deg);
   }
 
-  /* 2. Collapsed state by default on mobile */
-  #toc {
+  /* 3. Collapsible ToC overlay drawer */
+  #toc,
+  nav#toc,
+  .toc {
     display: none !important;
-    position: sticky !important;
-    top: 3rem !important; /* Sits directly below the sticky toggle bar */
+    position: fixed !important;
+    top: 44px !important;
     left: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    max-height: 70vh !important;
+    height: auto !important;
+    max-height: 75vh !important;
     overflow-y: auto !important;
-    z-index: 999;
+    z-index: 9999;
     background-color: #f8f9fa !important;
     border-right: none !important;
     border-bottom: 2px solid #004f80 !important;
-    padding: 1rem !important;
+    padding: 0.75rem 1rem !important;
     box-sizing: border-box;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
   }
 
-  /* 3. Expanded state when toggled */
-  #toc.is-open {
+  #toc.is-open,
+  nav#toc.is-open,
+  .toc.is-open {
     display: block !important;
   }
 
-  /* 4. Increase touch target padding for ToC links */
-  #toc li a {
+  #toc li a,
+  nav#toc li a {
     display: block;
-    padding: 0.4rem 0;
+    padding: 0.35rem 0;
+    font-size: 0.9rem !important;
+  }
+
+  /* 4. Compact headings for narrow screens */
+  h1, .title {
+    font-size: 1.35rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h2 {
+    font-size: 1.15rem !important;
+  }
+
+  h3 {
+    font-size: 1.05rem !important;
+  }
+
+  /* 5. Scrollable tables & ModSpec requirement blocks */
+  table,
+  table.Modspec,
+  table.requirement,
+  table.recommendation,
+  table.permission {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.85rem !important;
+  }
+
+  table td,
+  table th {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    min-width: 100px;
+  }
+
+  /* 6. Code blocks & diagrams */
+  pre,
+  pre.sourcecode,
+  div.listingblock pre {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+    font-size: 0.8rem !important;
+    padding: 0.6rem;
+    box-sizing: border-box;
+  }
+
+  img,
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
   }
 }
