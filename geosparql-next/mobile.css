@@ -1,187 +1,36 @@
-/* ==========================================================================
-   Metanorma OGC Mobile Responsive Override (mobile.css)
-   ========================================================================== */
-
-/* Hide mobile toggle button on desktop screens */
-#mobile-toc-toggle {
-  display: none;
-}
-
-@media screen and (max-width: 768px) {
-
-  /* 1. Prevent Android Chrome font boosting & set comfortable base scale */
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-    font-size: 14px !important;
-  }
-
-  html,
-  body,
-  body.toc-left,
-  body.toc2 {
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    font-size: 0.95rem !important;
-    line-height: 1.5 !important;
-    overflow-x: hidden !important;
-  }
-
-  /* 2. Reset all main content containers so text never hides behind sidebar */
-  main,
-  #main,
-  #content,
-  .main-section,
-  div.document,
-  div#header,
-  div#footnotes,
-  div#footer {
-    display: block !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 0.85rem !important;
-    padding-right: 0.85rem !important;
-    left: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 3. Sticky top ToC toggle bar */
-  #mobile-toc-toggle {
-    display: flex !important;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 10000;
-    width: 100%;
-    height: 44px;
-    padding: 0 1rem;
-    background-color: #004f80; /* OGC brand blue */
-    color: #ffffff;
-    border: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-sizing: border-box;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-  }
-
-  #mobile-toc-toggle .toc-arrow {
-    transition: transform 0.2s ease;
-  }
-
-  #mobile-toc-toggle.active .toc-arrow {
-    transform: rotate(180deg);
-  }
-
-  /* 4. Hide Metanorma's sidebar & all ToC wrappers by default on mobile */
-  #toc,
-  nav#toc,
-  .toc,
-  #toc-container,
-  aside#toc,
-  div#toc {
+  /* 5b. Hide Metanorma's outer sidebar container & decorative left rail */
+  aside,
+  #toc-sidebar,
+  .toc-sidebar,
+  .sidebar,
+  #sidebar,
+  div[class*="toc"],
+  div[id*="toc"] {
     display: none !important;
-    position: fixed !important;
-    top: 44px !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    max-height: 75vh !important;
-    overflow-y: auto !important;
-    z-index: 9999 !important;
-    background-color: #f8f9fa !important;
-    border-right: none !important;
-    border-bottom: 2px solid #004f80 !important;
-    padding: 0.75rem 1rem !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
   }
 
-  /* 5. Show ToC overlay drawer only when toggled open */
+  /* Keep our toggled drawer visible when .is-open is active */
   #toc.is-open,
   nav#toc.is-open,
   .toc.is-open,
   #toc-container.is-open,
   aside#toc.is-open,
-  div#toc.is-open {
+  div#toc.is-open,
+  div[class*="toc"].is-open,
+  div[id*="toc"].is-open {
     display: block !important;
   }
 
-  /* Larger touch targets for ToC links */
-  #toc li a,
-  nav#toc li a,
-  .toc li a {
-    display: block;
-    padding: 0.35rem 0;
-    font-size: 0.9rem !important;
-  }
-
-  /* 6. Compact headings for narrow phone screens */
-  h1,
-  .title {
-    font-size: 1.35rem !important;
-    line-height: 1.25 !important;
-  }
-
-  h2 {
-    font-size: 1.15rem !important;
-    line-height: 1.3 !important;
-  }
-
-  h3 {
-    font-size: 1.05rem !important;
-    line-height: 1.35 !important;
-  }
-
-  /* 7. Scrollable tables & ModSpec requirement blocks */
-  table,
-  table.Modspec,
-  table.requirement,
-  table.recommendation,
-  table.permission {
-    display: block !important;
-    width: 100% !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    border-collapse: collapse;
-    font-size: 0.85rem !important;
-  }
-
-  table td,
-  table th,
-  .Modspec td,
-  .Modspec th {
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    min-width: 100px;
-  }
-
-  /* 8. Prevent XML/JSON/SPARQL/WKT code blocks from breaking viewport width */
-  pre,
-  pre.sourcecode,
-  div.listingblock pre {
+  /* Strip any left margin/padding from top-level body children & sections */
+  body > div,
+  body > section,
+  body > article,
+  section,
+  .section {
+    margin-left: 0 !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    left: 0 !important;
     max-width: 100% !important;
-    overflow-x: auto !important;
-    white-space: pre !important;
-    font-size: 0.8rem !important;
-    padding: 0.6rem;
-    box-sizing: border-box;
+    box-sizing: border-box !important;
   }
-
-  /* 9. Scale UML diagrams, figures, and SVGs cleanly */
-  img,
-  svg,
-  div.imageblock img,
-  div.figure img {
-    max-width: 100% !important;
-    height: auto !important;
-  }
-}
