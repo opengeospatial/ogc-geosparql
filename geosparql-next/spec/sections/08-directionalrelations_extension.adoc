@@ -1,0 +1,181 @@
+[[directional-relations-extension]]
+== Directional Relations Extension
+
+=== Overview
+
+This clause establishes the _Directional Relations Extension_ Requirements Class.
+Its IRI base is `/req/directional-relations-extension`, with corresponding Conformance Class `/conf/directional-relations-extension`.
+
+This extension provides a vocabulary for asserting directional relations between spatial objects and named SPARQL functions for evaluating these relations between geometries.
+It includes coordinate-axis relations, cardinal directions, elevation comparisons, and directional contact relations.
+
+Directional relations depend on a reference frame and are distinct from the topological relations defined in the Topology Vocabulary Extension.
+The reference frame for the functions in this clause is taken from the coordinate reference system (CRS) of the first geometry argument.
+The extension does not define observer-relative or object-intrinsic orientation models, distance-based proximity relations, or physical support mechanics.
+
+
+[caption="Requirements class: "]
+.Directional Relations Extension
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension`
+| Target type | Implementation Specification
+| Conformance class | `/conf/directional-relations-extension`
+| Dependencies | GeoSPARQL Core, Geometry Extension and the applicable topology function semantics for contact
+| Requirements | <<req-dir-inputs>> +
+<<req-dir-crs>> +
+<<req-dir-projection>> +
+<<req-dir-axis>> +
+<<req-dir-cardinal>> +
+<<req-dir-contact>> +
+<<req-dir-elevation>> +
+<<req-dir-vocabulary>>
+|===
+
+=== Geometry inputs and dimensionality
+
+The coordinate dimension used by this extension is the number of spatial ordinates of a geometry, not its topological dimension.
+For instance, a point, line or surface can have three spatial ordinates.
+A measure ordinate (M) does not count as a spatial ordinate.
+
+A pair of geometries with the same coordinate dimension may be evaluated in that dimension, subject to the CRS and relation-specific conditions defined below.
+The coordinate dimension of the geometry must be consistent with the coordinate system needed to interpret its spatial ordinates.
+
+[cols="1,1,3",options="header"]
+|===
+| geom1 | geom2 | Result
+| 2D | 2D | Evaluate in two dimensions, if the requested relation is defined.
+| 3D | 3D | Evaluate in three dimensions, if the requested relation is defined.
+| 2D | 3D | Error.
+| 3D | 2D | Error.
+|===
+
+All empty geometries and geometry collections cause an error, even if a projection could be determined for individual components.
+For this draft, collection includes MultiPoint, MultiLineString, MultiPolygon, other collection-valued geometry types and heterogeneous GeometryCollection values.
+A single solid or surface is not excluded merely because its representation consists of constituent faces or rings.
+
+Malformed geometry literals, geometries with missing or non-finite required spatial ordinates, and inputs for which the required geometry semantics cannot be determined cause an error.
+A valid Boolean false result is distinct from a function evaluation error.
+In SPARQL, an evaluation error in a FILTER does not select the solution, and an evaluation error in BIND leaves the target variable unbound under the applicable SPARQL rules.
+
+[[req-dir-inputs]]
+[caption="Requirement: "]
+.Geometry input dimensionality and validation
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/geometry-inputs`
+| Statement | Implementations SHALL evaluate the named functions on valid non-empty, non-collection geometry literals of matching spatial coordinate dimension (two or three), subject to relation-specific constraints. They SHALL raise an expression error for mixed dimensions, unsupported dimensions, empty geometries, geometry collections, malformed literals and unavailable required spatial ordinates. Implementations SHALL NOT implicitly drop or supply spatial ordinates or reduce dimensionality.
+|===
+
+=== Coordinate reference system
+
+The CRS of `geom1` determines the reference frame for each function.
+The effective CRS is obtained according to the rules of the geometry serialization, including the applicable default CRS if none is stated.
+
+Both input geometries must use semantically identical CRSs.
+Their CRS identifiers need not be lexically identical: aliases of the same CRS are permitted.
+CRS equivalence requires equivalent coordinate interpretation, including the relevant datum or reference frame, coordinate system, axis order, directions, units and any coordinate operation defining the CRS.
+Different axis order alone is sufficient to make two coordinate systems non-equivalent for this purpose.
+Having convertible coordinates, a common datum or the same area of use is not sufficient.
+
+Inputs with differing CRSs produce an error.
+A caller can explicitly use `geof:transform` before invoking a directional function.
+No function defined in this clause performs an implicit CRS transformation.
+
+For example, the following query transforms the second geometry into the CRS of the first, here explicitly assumed to be EPSG:25832.
+
+[source,sparql]
+----
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+
+SELECT ?a ?b
+WHERE {
+  ?a geo:hasGeometry/geo:asWKT ?geom1 .
+  ?b geo:hasGeometry/geo:asWKT ?geom2 .
+  FILTER(geof:above(
+    ?geom1,
+    geof:transform(?geom2, <http://www.opengis.net/def/crs/EPSG/0/25832>)
+  ))
+}
+----
+
+[[req-dir-crs]]
+[caption="Requirement: "]
+.Reference frame and CRS compatibility
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/crs-compatibility`
+| Statement | Implementations SHALL derive the reference frame from the effective CRS of the first argument and SHALL require semantically identical CRSs for the two inputs. Equivalent identifiers SHALL be accepted. If equivalence or the required CRS information cannot be established, the function SHALL raise an expression error. Implementations SHALL NOT implicitly transform either geometry.
+|===
+
+=== CRS-axis directional relations
+
+The following properties and functions denote spatial order along coordinate axes, in their CRS-defined order and positive coordinate sense.
+For a 2D geometry, the second axis is used for above and below.
+For a 3D geometry, the third axis is used for above and below.
+The first axis is used for left and right in either dimension.
+
+The draft convention for front and behind is the positive and negative second axis, respectively.
+In 2D, under this convention these are aliases of above and below; in 3D they distinguish the second axis from the third.
+This is a coordinate convention, not a viewer-relative or object-intrinsic orientation.
+
+[cols="2,3,2,2",options="header"]
+|===
+| RDF property | Function | 2D direction | 3D direction
+| `geo:above` | `geof:above(geom1, geom2)` | +axis 2 | +axis 3
+| `geo:below` | `geof:below(geom1, geom2)` | -axis 2 | -axis 3
+| `geo:leftOf` | `geof:leftOf(geom1, geom2)` | -axis 1 | -axis 1
+| `geo:rightOf` | `geof:rightOf(geom1, geom2)` | +axis 1 | +axis 1
+| `geo:inFrontOf` | `geof:inFrontOf(geom1, geom2)` | +axis 2 | +axis 2
+| `geo:behind` | `geof:behind(geom1, geom2)` | -axis 2 | -axis 2
+|===
+
+These names do not assume conventional screen axes, a right-handed coordinate system or geographic north.
+Above and below in 2D do not compare physical elevation.
+Even in 3D the third axis need not represent height relative to a vertical datum.
+
+For equivalent CRSs and valid inputs, each pair of opposite functions is inverse under exchange of arguments:
+above/below, leftOf/rightOf and inFrontOf/behind.
+
+[[req-dir-axis]]
+[caption="Requirement: "]
+.CRS-axis functions
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/axis-relations`
+| Statement | Implementations SHALL support the six CRS-axis functions with the two-argument signatures and axis mappings defined in this section. They SHALL evaluate them according to the strict projection interval rules, in the input coordinate dimension. They SHALL NOT interpret the names as observer-relative directions or as physical elevations.
+|===
+
+=== Cardinal directional relations
+
+Cardinal directions describe north, south, east and west as derived from the CRS definition.
+These are not necessarily the positive and negative first or second axes.
+For example, an axis can increase towards the west, or a CRS can order latitude before longitude.
+
+[cols="2,3,2",options="header"]
+|===
+| RDF property | Function | Projection direction
+| `geo:northOf` | `geof:northOf(geom1, geom2)` | North
+| `geo:southOf` | `geof:southOf(geom1, geom2)` | South
+| `geo:eastOf` | `geof:eastOf(geom1, geom2)` | East
+| `geo:westOf` | `geof:westOf(geom1, geom2)` | West
+|===
+
+Where the CRS defines a suitable cardinal coordinate axis, its ordinate and sign provide the projection coordinate.
+Where a CRS defines a fixed cardinal direction not aligned with a coordinate axis, the geometry is projected onto that derived direction.
+This draft restricts evaluation to cases in which a single, unambiguous scalar coordinate can be derived for both geometries over their extent, without an implicit CRS transformation.
+It does not equate grid north with geographic north where the CRS does not establish such an equivalence.
+
+A CRS with no applicable geographic orientation, or one for which a common unambiguous direction or coordinate cannot be determined over the geometry extents, produces an error.
+For example, care is needed with longitude wraparound, poles, geographic discontinuities and spatially varying grid convergence.
+The specification of a general algorithm for such cases is left for review; a linear projection of a Cartesian AABB is not a general geodetic algorithm.
+
+[[req-dir-cardinal]]
+[caption="Requirement: "]
+.Cardinal directional functions
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/cardinal-relations`
+| Statement | Implementations SHALL support the four named cardinal functions defined in this section and SHALL derive the applicable direction from the common CRS. They SHALL use the strict projection interval rules when a common unambiguous cardinal projection coordinate is derivable. They SHALL raise an expression error rather than assume axis orientation or choose an arbitrary direction where such derivation is not possible.
+|===
