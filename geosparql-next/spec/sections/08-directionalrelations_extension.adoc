@@ -179,3 +179,306 @@ The specification of a general algorithm for such cases is left for review; a li
 | Identifier | `/req/directional-relations-extension/cardinal-relations`
 | Statement | Implementations SHALL support the four named cardinal functions defined in this section and SHALL derive the applicable direction from the common CRS. They SHALL use the strict projection interval rules when a common unambiguous cardinal projection coordinate is derivable. They SHALL raise an expression error rather than assume axis orientation or choose an arbitrary direction where such derivation is not possible.
 |===
+
+=== Directional Adjacency Relations
+
+Directional adjacency relations describe spatial relationships
+in which two geometries are positioned in a particular direction
+relative to each other and are topologically touching.
+
+For the purposes of this extension, directional adjacency
+requires topological contact and coinciding directional
+projection interval endpoints without interior overlap.
+
+Directional adjacency does not include geometries that are
+merely close to each other.
+
+==== Geometric Evaluation
+
+Let A and B be two geometries and d be the positive direction
+of the CRS coordinate axis of interest.
+
+Let m_d(G) and M_d(G) denote the minimum and maximum projected
+coordinates of geometry G along direction d, respectively.
+
+A positive directional adjacency relation is satisfied if:
+
+[stem]
+++++
+m_d(A) = M_d(B) and touches(A,B)
+++++
+
+A negative directional adjacency relation is satisfied if:
+
+[stem]
+++++
+M_d(A) = m_d(B) and touches(A,B)
+++++
+
+The projection intervals SHALL meet exactly at their
+respective endpoints without overlapping in their interiors.
+
+The geometries SHALL additionally satisfy the applicable
+topological touches predicate.
+
+For 2D geometries, the Simple Features touches predicate
+(`geof:sfTouches`) may be used. For 3D geometries, an
+applicable three-dimensional touches predicate SHALL be used.
+
+Meeting projection intervals alone is not sufficient to
+establish a directional adjacency relation.
+
+==== Directional Adjacency Functions
+
+The following functions evaluate directional adjacency
+relations along the coordinate axes of the CRS.
+
+[cols="2,2,2,3",options="header"]
+|===
+| RDF property
+| SPARQL function
+| Direction
+| Description
+
+| `geo:onTopOf`
+| `geof:onTopOf`
+| Positive axis 2
+| A is adjacent to B in the positive direction of the
+second CRS coordinate axis.
+
+| `geo:under`
+| `geof:under`
+| Negative axis 2
+| A is adjacent to B in the negative direction of the
+second CRS coordinate axis.
+
+| `geo:leftAdjacentTo`
+| `geof:leftAdjacentTo`
+| Negative axis 1
+| A is adjacent to B in the negative direction of the
+first CRS coordinate axis.
+
+| `geo:rightAdjacentTo`
+| `geof:rightAdjacentTo`
+| Positive axis 1
+| A is adjacent to B in the positive direction of the
+first CRS coordinate axis.
+
+| `geo:frontAdjacentTo`
+| `geof:frontAdjacentTo`
+| Positive axis 3
+| A is adjacent to B in the positive direction of the
+third CRS coordinate axis.
+
+| `geo:rearAdjacentTo`
+| `geof:rearAdjacentTo`
+| Negative axis 3
+| A is adjacent to B in the negative direction of the
+third CRS coordinate axis.
+|===
+
+The signatures of the functions are:
+
+[source]
+----
+geof:onTopOf(geom1, geom2): xsd:boolean
+geof:under(geom1, geom2): xsd:boolean
+geof:leftAdjacentTo(geom1, geom2): xsd:boolean
+geof:rightAdjacentTo(geom1, geom2): xsd:boolean
+geof:frontAdjacentTo(geom1, geom2): xsd:boolean
+geof:rearAdjacentTo(geom1, geom2): xsd:boolean
+----
+
+==== Dimensionality
+
+The directional adjacency functions use the same CRS axis
+mapping as their corresponding strict directional functions.
+
+[cols="2,2,2",options="header"]
+|===
+| Function
+| 2D
+| 3D
+
+| `geof:onTopOf`
+| Positive axis 2
+| Positive axis 2
+
+| `geof:under`
+| Negative axis 2
+| Negative axis 2
+
+| `geof:leftAdjacentTo`
+| Negative axis 1
+| Negative axis 1
+
+| `geof:rightAdjacentTo`
+| Positive axis 1
+| Positive axis 1
+
+| `geof:frontAdjacentTo`
+| Error
+| Positive axis 3
+
+| `geof:rearAdjacentTo`
+| Error
+| Negative axis 3
+|===
+
+The functions `geof:frontAdjacentTo` and
+`geof:rearAdjacentTo` SHALL raise an error when evaluated
+with 2D geometries.
+
+All other dimensionality, geometry validation and CRS
+compatibility requirements defined in this extension apply.
+
+==== Relationship to Strict Directional Relations
+
+Directional adjacency functions are not equivalent to the
+conjunction of their corresponding strict directional
+function and the topological touches predicate.
+
+Strict directional functions require a positive separation
+between projection intervals, whereas directional adjacency
+functions require their endpoints to coincide.
+
+For example, `geof:onTopOf(A,B)` is not equivalent to:
+
+[source,sparql]
+----
+geof:above(?A, ?B) && geof:sfTouches(?A, ?B)
+----
+
+The following table illustrates the distinction between
+strict directional relations and directional adjacency
+relations.
+
+[cols="3,2,2,1,1",options="header"]
+|===
+| Situation
+| Interval B
+| Interval A
+| above
+| onTopOf
+
+| Positive separation
+| [0,1]
+| [2,3]
+| true
+| false
+
+| Endpoint contact and topological touching
+| [0,1]
+| [1,2]
+| false
+| true
+
+| Endpoint contact without topological touching
+| [0,1]
+| [1,2]
+| false
+| false
+
+| Overlapping projection intervals
+| [0,2]
+| [1,3]
+| false
+| false
+|===
+
+Directional adjacency relations do not imply physical
+support, attachment, load-bearing or gravity-related
+relationships.
+
+In particular, `geof:onTopOf` and `geof:under` operate along
+the second CRS coordinate axis in both two and three
+dimensions, independently of whether that axis represents
+physical elevation.
+
+[NOTE]
+====
+The directional adjacency relations defined in this clause
+assume exact contact, corresponding to a tolerance of zero.
+
+In practice, numerical precision, coordinate transformations,
+measurement uncertainty and geometry reconstruction may
+result in small gaps between geometries intended to touch.
+
+Applications requiring tolerance-based contact should
+preprocess their geometries using a suitable tolerance
+consistent with the accuracy, units and intended use of
+the spatial data.
+
+This extension does not prescribe a nonzero tolerance
+or modify the semantics of the applicable topological
+touches predicate.
+====
+
+==== Inverse Relations
+
+The following directional adjacency relations are inverses
+of each other when evaluated within the same reference
+context.
+
+[cols="1,1",options="header"]
+|===
+| Relation
+| Inverse relation
+
+| `geo:onTopOf`
+| `geo:under`
+
+| `geo:leftAdjacentTo`
+| `geo:rightAdjacentTo`
+
+| `geo:frontAdjacentTo`
+| `geo:rearAdjacentTo`
+|===
+
+Consequently, for valid geometry inputs in a common CRS:
+
+[source]
+----
+geof:onTopOf(A, B) = geof:under(B, A)
+
+geof:leftAdjacentTo(A, B) = geof:rightAdjacentTo(B, A)
+
+geof:frontAdjacentTo(A, B) = geof:rearAdjacentTo(B, A)
+----
+
+==== Requirements
+
+[[req-dir-contact]]
+[caption="Requirement: "]
+.Directional Adjacency Functions
+[cols="1,3"]
+|===
+| Identifier
+| `/req/directional-relations-extension/directional-contact`
+
+| Statement
+a| Implementations SHALL support the directional adjacency
+functions defined in this clause.
+
+Implementations SHALL evaluate the directional projection
+intervals using the corresponding CRS coordinate axis.
+
+The functions SHALL return true if and only if the
+corresponding projection intervals meet at their respective
+endpoints without interior overlap and the geometries
+satisfy the applicable topological touches predicate.
+
+The functions SHALL return false for valid and evaluable
+geometry inputs that do not satisfy these conditions.
+
+Implementations SHALL NOT substitute a two-dimensional
+topological contact test for a three-dimensional contact
+test.
+
+Implementations SHALL raise an error if the applicable
+direction or topological contact predicate cannot be
+evaluated.
+
+Implementations SHALL NOT introduce an implicit nonzero
+contact tolerance.
+|===
