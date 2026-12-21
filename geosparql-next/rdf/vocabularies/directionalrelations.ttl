@@ -1,0 +1,164 @@
+# Proposed GeoSPARQL Next directional vocabulary.
+# Discussion draft; these terms are not yet standardized.
+# Assertions are interpreted in a known common reference context.
+# No global inverse, symmetry or transitivity axioms are asserted,
+# because the reference context is not explicit in these binary properties.
+
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+#################################################################
+# CRS-axis directional relations
+#################################################################
+
+geo:above
+    a owl:ObjectProperty ;
+    rdfs:label "above"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along the positive second CRS coordinate axis is strictly greater than the maximum projection of the second, in either two or three spatial dimensions."@en .
+
+geo:below
+    a owl:ObjectProperty ;
+    rdfs:label "below"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum projection of the first along the positive second CRS coordinate axis is strictly less than the minimum projection of the second, in either two or three spatial dimensions."@en .
+
+geo:leftOf
+    a owl:ObjectProperty ;
+    rdfs:label "left of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum projection of the first along the positive first CRS coordinate axis is strictly less than the minimum projection of the second."@en .
+
+geo:rightOf
+    a owl:ObjectProperty ;
+    rdfs:label "right of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along the positive first CRS coordinate axis is strictly greater than the maximum projection of the second."@en .
+
+geo:inFrontOf
+    a owl:ObjectProperty ;
+    rdfs:label "in front of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along the positive third CRS coordinate axis is strictly greater than the maximum projection of the second, in three spatial dimensions."@en .
+
+geo:behind
+    a owl:ObjectProperty ;
+    rdfs:label "behind"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum projection of the first along the positive third CRS coordinate axis is strictly less than the minimum projection of the second, in three spatial dimensions."@en .
+
+#################################################################
+# Cardinal directional relations (no cardinal adjacency relations)
+#################################################################
+
+geo:northOf
+    a owl:ObjectProperty ;
+    rdfs:label "north of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along an unambiguous northward direction derived from the CRS is strictly greater than the maximum projection of the second."@en .
+
+geo:southOf
+    a owl:ObjectProperty ;
+    rdfs:label "south of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along an unambiguous southward direction derived from the CRS is strictly greater than the maximum projection of the second."@en .
+
+geo:eastOf
+    a owl:ObjectProperty ;
+    rdfs:label "east of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along an unambiguous eastward direction derived from the CRS is strictly greater than the maximum projection of the second."@en .
+
+geo:westOf
+    a owl:ObjectProperty ;
+    rdfs:label "west of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along an unambiguous westward direction derived from the CRS is strictly greater than the maximum projection of the second."@en .
+
+#################################################################
+# Directional adjacency relations
+# Exact interval endpoint contact and topological touching.
+# Contact is evaluated in the original spatial dimension.
+#################################################################
+
+geo:onTopOf
+    a owl:ObjectProperty ;
+    rdfs:label "on top of"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along the positive second CRS coordinate axis equals the maximum projection of the second and the objects topologically touch in the applicable spatial dimension."@en ;
+    skos:scopeNote "Applies in two and three spatial dimensions. This relation does not imply physical elevation, gravity, or load-bearing support."@en .
+
+geo:under
+    a owl:ObjectProperty ;
+    rdfs:label "under"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum projection of the first along the positive second CRS coordinate axis equals the minimum projection of the second and the objects topologically touch in the applicable spatial dimension."@en ;
+    skos:scopeNote "Applies in two and three spatial dimensions. This relation does not imply physical elevation or gravity."@en .
+
+geo:leftAdjacentTo
+    a owl:ObjectProperty ;
+    rdfs:label "left adjacent to"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum projection of the first along the positive first CRS coordinate axis equals the minimum projection of the second and the objects topologically touch in the applicable spatial dimension."@en .
+
+geo:rightAdjacentTo
+    a owl:ObjectProperty ;
+    rdfs:label "right adjacent to"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along the positive first CRS coordinate axis equals the maximum projection of the second and the objects topologically touch in the applicable spatial dimension."@en .
+
+geo:frontAdjacentTo
+    a owl:ObjectProperty ;
+    rdfs:label "front adjacent to"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum projection of the first along the positive third CRS coordinate axis equals the maximum projection of the second and the objects topologically touch in three spatial dimensions."@en .
+
+geo:rearAdjacentTo
+    a owl:ObjectProperty ;
+    rdfs:label "rear adjacent to"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum projection of the first along the positive third CRS coordinate axis equals the minimum projection of the second and the objects topologically touch in three spatial dimensions."@en .
+
+#################################################################
+# Elevation relations
+#################################################################
+
+geo:higherThan
+    a owl:ObjectProperty ;
+    rdfs:label "higher than"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the minimum elevation of the first is strictly greater than the maximum elevation of the second in a common interpretable vertical reference."@en .
+
+geo:lowerThan
+    a owl:ObjectProperty ;
+    rdfs:label "lower than"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when the maximum elevation of the first is strictly less than the minimum elevation of the second in a common interpretable vertical reference."@en .
+
+geo:sameElevationAs
+    a owl:ObjectProperty ;
+    rdfs:label "same elevation as"@en ;
+    rdfs:domain geo:SpatialObject ;
+    rdfs:range geo:SpatialObject ;
+    skos:definition "Relates a spatial object to another spatial object when their minimum elevations are equal and their maximum elevations are equal in a common interpretable vertical reference."@en ;
+    skos:scopeNote "The proposed comparison uses exact equality of both elevation interval endpoints, rather than a comparison of centroids or overlapping elevation ranges."@en .
