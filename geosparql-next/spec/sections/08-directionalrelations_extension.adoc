@@ -1,0 +1,780 @@
+[[directional-relations-extension]]
+== Directional Relations Extension
+
+=== Overview
+
+This clause establishes the _Directional Relations Extension_ Requirements Class.
+Its IRI base is `/req/directional-relations-extension`, with corresponding Conformance Class `/conf/directional-relations-extension`.
+
+This extension provides a vocabulary for asserting directional relations between spatial objects and named SPARQL functions for evaluating these relations between geometries.
+It includes coordinate-axis relations, cardinal directions, elevation comparisons, and directional contact relations.
+
+Directional relations depend on a reference frame and are distinct from the topological relations defined in the Topology Vocabulary Extension.
+The reference frame for the functions in this clause is taken from the coordinate reference system (CRS) of the first geometry argument.
+The extension does not define observer-relative or object-intrinsic orientation models, distance-based proximity relations, or physical support mechanics.
+
+
+[caption="Requirements class: "]
+.Directional Relations Extension
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension`
+| Target type | Implementation Specification
+| Conformance class | `/conf/directional-relations-extension`
+| Dependencies | GeoSPARQL Core, Geometry Extension and the applicable topology function semantics for contact
+| Requirements | <<req-dir-inputs>> +
+<<req-dir-crs>> +
+<<req-dir-projection>> +
+<<req-dir-axis>> +
+<<req-dir-cardinal>> +
+<<req-dir-contact>> +
+<<req-dir-elevation>> +
+<<req-dir-vocabulary>>
+|===
+
+=== Geometry inputs and dimensionality
+
+The coordinate dimension used by this extension is the number of spatial ordinates of a geometry, not its topological dimension.
+For instance, a point, line or surface can have three spatial ordinates.
+A measure ordinate (M) does not count as a spatial ordinate.
+
+A pair of geometries with the same coordinate dimension may be evaluated in that dimension, subject to the CRS and relation-specific conditions defined below.
+The coordinate dimension of the geometry must be consistent with the coordinate system needed to interpret its spatial ordinates.
+
+[cols="1,1,3",options="header"]
+|===
+| geom1 | geom2 | Result
+| 2D | 2D | Evaluate in two dimensions, if the requested relation is defined.
+| 3D | 3D | Evaluate in three dimensions, if the requested relation is defined.
+| 2D | 3D | Error.
+| 3D | 2D | Error.
+|===
+
+All empty geometries and geometry collections cause an error, even if a projection could be determined for individual components.
+For this draft, collection includes MultiPoint, MultiLineString, MultiPolygon, other collection-valued geometry types and heterogeneous GeometryCollection values.
+A single solid or surface is not excluded merely because its representation consists of constituent faces or rings.
+
+Malformed geometry literals, geometries with missing or non-finite required spatial ordinates, and inputs for which the required geometry semantics cannot be determined cause an error.
+A valid Boolean false result is distinct from a function evaluation error.
+In SPARQL, an evaluation error in a FILTER does not select the solution, and an evaluation error in BIND leaves the target variable unbound under the applicable SPARQL rules.
+
+[[req-dir-inputs]]
+[caption="Requirement: "]
+.Geometry input dimensionality and validation
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/geometry-inputs`
+| Statement | Implementations SHALL evaluate the named functions on valid non-empty, non-collection geometry literals of matching spatial coordinate dimension (two or three), subject to relation-specific constraints. They SHALL raise an expression error for mixed dimensions, unsupported dimensions, empty geometries, geometry collections, malformed literals and unavailable required spatial ordinates. Implementations SHALL NOT implicitly drop or supply spatial ordinates or reduce dimensionality.
+|===
+
+=== Coordinate reference system
+
+The CRS of `geom1` determines the reference frame for each function.
+The effective CRS is obtained according to the rules of the geometry serialization, including the applicable default CRS if none is stated.
+
+Both input geometries must use semantically identical CRSs.
+Their CRS identifiers need not be lexically identical: aliases of the same CRS are permitted.
+CRS equivalence requires equivalent coordinate interpretation, including the relevant datum or reference frame, coordinate system, axis order, directions, units and any coordinate operation defining the CRS.
+Different axis order alone is sufficient to make two coordinate systems non-equivalent for this purpose.
+Having convertible coordinates, a common datum or the same area of use is not sufficient.
+
+Inputs with differing CRSs produce an error.
+A caller can explicitly use `geof:transform` before invoking a directional function.
+No function defined in this clause performs an implicit CRS transformation.
+
+For example, the following query transforms the second geometry into the CRS of the first, here explicitly assumed to be EPSG:25832.
+
+[source,sparql]
+----
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+
+SELECT ?a ?b
+WHERE {
+  ?a geo:hasGeometry/geo:asWKT ?geom1 .
+  ?b geo:hasGeometry/geo:asWKT ?geom2 .
+  FILTER(geof:above(
+    ?geom1,
+    geof:transform(?geom2, <http://www.opengis.net/def/crs/EPSG/0/25832>)
+  ))
+}
+----
+
+[[req-dir-crs]]
+[caption="Requirement: "]
+.Reference frame and CRS compatibility
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/crs-compatibility`
+| Statement | Implementations SHALL derive the reference frame from the effective CRS of the first argument and SHALL require semantically identical CRSs for the two inputs. Equivalent identifiers SHALL be accepted. If equivalence or the required CRS information cannot be established, the function SHALL raise an expression error. Implementations SHALL NOT implicitly transform either geometry.
+|===
+
+=== CRS-axis directional relations
+
+The following properties and functions denote spatial order along coordinate axes, in their CRS-defined order and positive coordinate sense.
+For a 2D geometry, the second axis is used for above and below.
+For a 3D geometry, the third axis is used for above and below.
+The first axis is used for left and right in either dimension.
+
+The draft convention for front and behind is the positive and negative second axis, respectively.
+In 2D, under this convention these are aliases of above and below; in 3D they distinguish the second axis from the third.
+This is a coordinate convention, not a viewer-relative or object-intrinsic orientation.
+
+[cols="2,3,2,2",options="header"]
+|===
+| RDF property | Function | 2D direction | 3D direction
+| `geo:above` | `geof:above(geom1, geom2)` | +axis 2 | +axis 3
+| `geo:below` | `geof:below(geom1, geom2)` | -axis 2 | -axis 3
+| `geo:leftOf` | `geof:leftOf(geom1, geom2)` | -axis 1 | -axis 1
+| `geo:rightOf` | `geof:rightOf(geom1, geom2)` | +axis 1 | +axis 1
+| `geo:inFrontOf` | `geof:inFrontOf(geom1, geom2)` | +axis 2 | +axis 2
+| `geo:behind` | `geof:behind(geom1, geom2)` | -axis 2 | -axis 2
+|===
+
+These names do not assume conventional screen axes, a right-handed coordinate system or geographic north.
+Above and below in 2D do not compare physical elevation.
+Even in 3D the third axis need not represent height relative to a vertical datum.
+
+For equivalent CRSs and valid inputs, each pair of opposite functions is inverse under exchange of arguments:
+above/below, leftOf/rightOf and inFrontOf/behind.
+
+[[req-dir-axis]]
+[caption="Requirement: "]
+.CRS-axis functions
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/axis-relations`
+| Statement | Implementations SHALL support the six CRS-axis functions with the two-argument signatures and axis mappings defined in this section. They SHALL evaluate them according to the strict projection interval rules, in the input coordinate dimension. They SHALL NOT interpret the names as observer-relative directions or as physical elevations.
+|===
+
+=== Cardinal directional relations
+
+Cardinal directions describe north, south, east and west as derived from the CRS definition.
+These are not necessarily the positive and negative first or second axes.
+For example, an axis can increase towards the west, or a CRS can order latitude before longitude.
+
+[cols="2,3,2",options="header"]
+|===
+| RDF property | Function | Projection direction
+| `geo:northOf` | `geof:northOf(geom1, geom2)` | North
+| `geo:southOf` | `geof:southOf(geom1, geom2)` | South
+| `geo:eastOf` | `geof:eastOf(geom1, geom2)` | East
+| `geo:westOf` | `geof:westOf(geom1, geom2)` | West
+|===
+
+Where the CRS defines a suitable cardinal coordinate axis, its ordinate and sign provide the projection coordinate.
+Where a CRS defines a fixed cardinal direction not aligned with a coordinate axis, the geometry is projected onto that derived direction.
+This draft restricts evaluation to cases in which a single, unambiguous scalar coordinate can be derived for both geometries over their extent, without an implicit CRS transformation.
+It does not equate grid north with geographic north where the CRS does not establish such an equivalence.
+
+A CRS with no applicable geographic orientation, or one for which a common unambiguous direction or coordinate cannot be determined over the geometry extents, produces an error.
+For example, care is needed with longitude wraparound, poles, geographic discontinuities and spatially varying grid convergence.
+The specification of a general algorithm for such cases is left for review; a linear projection of a Cartesian AABB is not a general geodetic algorithm.
+
+[[req-dir-cardinal]]
+[caption="Requirement: "]
+.Cardinal directional functions
+[cols="1,3"]
+|===
+| Identifier | `/req/directional-relations-extension/cardinal-relations`
+| Statement | Implementations SHALL support the four named cardinal functions defined in this section and SHALL derive the applicable direction from the common CRS. They SHALL use the strict projection interval rules when a common unambiguous cardinal projection coordinate is derivable. They SHALL raise an expression error rather than assume axis orientation or choose an arbitrary direction where such derivation is not possible.
+|===
+
+=== Directional Adjacency Relations
+
+Directional adjacency relations describe spatial relationships
+in which two geometries are positioned in a particular direction
+relative to each other and are topologically touching.
+
+For the purposes of this extension, directional adjacency
+requires topological contact and coinciding directional
+projection interval endpoints without interior overlap.
+
+Directional adjacency does not include geometries that are
+merely close to each other.
+
+==== Geometric Evaluation
+
+Let A and B be two geometries and d be the positive direction
+of the CRS coordinate axis of interest.
+
+Let m_d(G) and M_d(G) denote the minimum and maximum projected
+coordinates of geometry G along direction d, respectively.
+
+A positive directional adjacency relation is satisfied if:
+
+[stem]
+++++
+m_d(A) = M_d(B) and touches(A,B)
+++++
+
+A negative directional adjacency relation is satisfied if:
+
+[stem]
+++++
+M_d(A) = m_d(B) and touches(A,B)
+++++
+
+The projection intervals SHALL meet exactly at their
+respective endpoints without overlapping in their interiors.
+
+The geometries SHALL additionally satisfy the applicable
+topological touches predicate.
+
+For 2D geometries, the Simple Features touches predicate
+(`geof:sfTouches`) may be used. For 3D geometries, an
+applicable three-dimensional touches predicate SHALL be used.
+
+Meeting projection intervals alone is not sufficient to
+establish a directional adjacency relation.
+
+==== Directional Adjacency Functions
+
+The following functions evaluate directional adjacency
+relations along the coordinate axes of the CRS.
+
+[cols="2,2,2,3",options="header"]
+|===
+| RDF property
+| SPARQL function
+| Direction
+| Description
+
+| `geo:onTopOf`
+| `geof:onTopOf`
+| Positive axis 2
+| A is adjacent to B in the positive direction of the
+second CRS coordinate axis.
+
+| `geo:under`
+| `geof:under`
+| Negative axis 2
+| A is adjacent to B in the negative direction of the
+second CRS coordinate axis.
+
+| `geo:leftAdjacentTo`
+| `geof:leftAdjacentTo`
+| Negative axis 1
+| A is adjacent to B in the negative direction of the
+first CRS coordinate axis.
+
+| `geo:rightAdjacentTo`
+| `geof:rightAdjacentTo`
+| Positive axis 1
+| A is adjacent to B in the positive direction of the
+first CRS coordinate axis.
+
+| `geo:frontAdjacentTo`
+| `geof:frontAdjacentTo`
+| Positive axis 3
+| A is adjacent to B in the positive direction of the
+third CRS coordinate axis.
+
+| `geo:rearAdjacentTo`
+| `geof:rearAdjacentTo`
+| Negative axis 3
+| A is adjacent to B in the negative direction of the
+third CRS coordinate axis.
+|===
+
+The signatures of the functions are:
+
+[source]
+----
+geof:onTopOf(geom1, geom2): xsd:boolean
+geof:under(geom1, geom2): xsd:boolean
+geof:leftAdjacentTo(geom1, geom2): xsd:boolean
+geof:rightAdjacentTo(geom1, geom2): xsd:boolean
+geof:frontAdjacentTo(geom1, geom2): xsd:boolean
+geof:rearAdjacentTo(geom1, geom2): xsd:boolean
+----
+
+==== Dimensionality
+
+The directional adjacency functions use the same CRS axis
+mapping as their corresponding strict directional functions.
+
+[cols="2,2,2",options="header"]
+|===
+| Function
+| 2D
+| 3D
+
+| `geof:onTopOf`
+| Positive axis 2
+| Positive axis 2
+
+| `geof:under`
+| Negative axis 2
+| Negative axis 2
+
+| `geof:leftAdjacentTo`
+| Negative axis 1
+| Negative axis 1
+
+| `geof:rightAdjacentTo`
+| Positive axis 1
+| Positive axis 1
+
+| `geof:frontAdjacentTo`
+| Error
+| Positive axis 3
+
+| `geof:rearAdjacentTo`
+| Error
+| Negative axis 3
+|===
+
+The functions `geof:frontAdjacentTo` and
+`geof:rearAdjacentTo` SHALL raise an error when evaluated
+with 2D geometries.
+
+All other dimensionality, geometry validation and CRS
+compatibility requirements defined in this extension apply.
+
+==== Relationship to Strict Directional Relations
+
+Directional adjacency functions are not equivalent to the
+conjunction of their corresponding strict directional
+function and the topological touches predicate.
+
+Strict directional functions require a positive separation
+between projection intervals, whereas directional adjacency
+functions require their endpoints to coincide.
+
+For example, `geof:onTopOf(A,B)` is not equivalent to:
+
+[source,sparql]
+----
+geof:above(?A, ?B) && geof:sfTouches(?A, ?B)
+----
+
+The following table illustrates the distinction between
+strict directional relations and directional adjacency
+relations.
+
+[cols="3,2,2,1,1",options="header"]
+|===
+| Situation
+| Interval B
+| Interval A
+| above
+| onTopOf
+
+| Positive separation
+| [0,1]
+| [2,3]
+| true
+| false
+
+| Endpoint contact and topological touching
+| [0,1]
+| [1,2]
+| false
+| true
+
+| Endpoint contact without topological touching
+| [0,1]
+| [1,2]
+| false
+| false
+
+| Overlapping projection intervals
+| [0,2]
+| [1,3]
+| false
+| false
+|===
+
+Directional adjacency relations do not imply physical
+support, attachment, load-bearing or gravity-related
+relationships.
+
+In particular, `geof:onTopOf` and `geof:under` operate along
+the second CRS coordinate axis in both two and three
+dimensions, independently of whether that axis represents
+physical elevation.
+
+[NOTE]
+====
+The directional adjacency relations defined in this clause
+assume exact contact, corresponding to a tolerance of zero.
+
+In practice, numerical precision, coordinate transformations,
+measurement uncertainty and geometry reconstruction may
+result in small gaps between geometries intended to touch.
+
+Applications requiring tolerance-based contact should
+preprocess their geometries using a suitable tolerance
+consistent with the accuracy, units and intended use of
+the spatial data.
+
+This extension does not prescribe a nonzero tolerance
+or modify the semantics of the applicable topological
+touches predicate.
+====
+
+==== Inverse Relations
+
+The following directional adjacency relations are inverses
+of each other when evaluated within the same reference
+context.
+
+[cols="1,1",options="header"]
+|===
+| Relation
+| Inverse relation
+
+| `geo:onTopOf`
+| `geo:under`
+
+| `geo:leftAdjacentTo`
+| `geo:rightAdjacentTo`
+
+| `geo:frontAdjacentTo`
+| `geo:rearAdjacentTo`
+|===
+
+Consequently, for valid geometry inputs in a common CRS:
+
+[source]
+----
+geof:onTopOf(A, B) = geof:under(B, A)
+
+geof:leftAdjacentTo(A, B) = geof:rightAdjacentTo(B, A)
+
+geof:frontAdjacentTo(A, B) = geof:rearAdjacentTo(B, A)
+----
+
+==== Requirements
+
+[[req-dir-contact]]
+[caption="Requirement: "]
+.Directional Adjacency Functions
+[cols="1,3"]
+|===
+| Identifier
+| `/req/directional-relations-extension/directional-contact`
+
+| Statement
+a| Implementations SHALL support the directional adjacency
+functions defined in this clause.
+
+Implementations SHALL evaluate the directional projection
+intervals using the corresponding CRS coordinate axis.
+
+The functions SHALL return true if and only if the
+corresponding projection intervals meet at their respective
+endpoints without interior overlap and the geometries
+satisfy the applicable topological touches predicate.
+
+The functions SHALL return false for valid and evaluable
+geometry inputs that do not satisfy these conditions.
+
+Implementations SHALL NOT substitute a two-dimensional
+topological contact test for a three-dimensional contact
+test.
+
+Implementations SHALL raise an error if the applicable
+direction or topological contact predicate cannot be
+evaluated.
+
+Implementations SHALL NOT introduce an implicit nonzero
+contact tolerance.
+|===
+
+=== Elevation Relations
+
+Elevation relations describe the relative position of spatial
+objects with respect to a common vertical reference.
+
+Unlike CRS-axis directional relations, such as `geof:above`
+and `geof:below`, elevation relations do not necessarily
+correspond to a particular coordinate axis of the CRS.
+
+Elevation relations require a CRS that provides an
+interpretable vertical reference, including its datum,
+axis direction and unit of measurement.
+
+For example, a CRS with a downwards-positive depth ordinate
+requires inversion of the ordinate for the purpose of
+comparing elevations.
+
+The third coordinate axis of a CRS SHALL NOT be interpreted
+as an elevation axis solely because of its position in
+the coordinate tuple.
+
+==== Geometric Evaluation
+
+Let A and B be two geometries expressed in the same CRS
+with a common vertical reference.
+
+Let h_min(G) and h_max(G) denote the minimum and maximum
+elevations of geometry G, respectively, expressed relative
+to the common vertical reference and increasing upwards.
+
+The elevation interval of a geometry G is defined as:
+
+[stem]
+++++
+I_h(G) = [h_min(G), h_max(G)]
+++++
+
+A geometry A is higher than geometry B if:
+
+[stem]
+++++
+h_min(A) > h_max(B)
+++++
+
+A geometry A is lower than geometry B if:
+
+[stem]
+++++
+h_max(A) < h_min(B)
+++++
+
+Two geometries A and B have the same elevation if:
+
+[stem]
+++++
+h_min(A) = h_min(B) and h_max(A) = h_max(B)
+++++
+
+The elevation relations are evaluated using the complete
+elevation intervals of the geometries rather than their
+centroids or representative points.
+
+Partially overlapping elevation intervals do not establish
+a higher-than, lower-than or same-elevation relationship.
+
+Elevation intervals that meet at their respective endpoints
+do not establish a higher-than or lower-than relationship.
+
+Two geometries may have identical elevation intervals
+without intersecting or being horizontally adjacent.
+
+==== Elevation Functions
+
+The following functions evaluate elevation relationships
+between geometries.
+
+[cols="2,2,3",options="header"]
+|===
+| RDF property
+| SPARQL function
+| Description
+
+| `geo:higherThan`
+| `geof:higherThan`
+| The minimum elevation of A is strictly greater than
+the maximum elevation of B.
+
+| `geo:lowerThan`
+| `geof:lowerThan`
+| The maximum elevation of A is strictly less than
+the minimum elevation of B.
+
+| `geo:sameElevationAs`
+| `geof:sameElevationAs`
+| The minimum and maximum elevations of A are equal
+to the respective minimum and maximum elevations of B.
+|===
+
+The signatures of the functions are:
+
+[source]
+----
+geof:higherThan(geom1, geom2): xsd:boolean
+geof:lowerThan(geom1, geom2): xsd:boolean
+geof:sameElevationAs(geom1, geom2): xsd:boolean
+----
+
+The following table illustrates the evaluation of
+elevation relations for different elevation intervals.
+
+[cols="2,2,1,1,1",options="header"]
+|===
+| Elevation interval A
+| Elevation interval B
+| higherThan
+| lowerThan
+| sameElevationAs
+
+| [3,5]
+| [0,2]
+| true
+| false
+| false
+
+| [0,2]
+| [3,5]
+| false
+| true
+| false
+
+| [0,2]
+| [0,2]
+| false
+| false
+| true
+
+| [1,3]
+| [0,2]
+| false
+| false
+| false
+
+| [2,4]
+| [0,2]
+| false
+| false
+| false
+
+| [1,2]
+| [0,4]
+| false
+| false
+| false
+|===
+
+==== Coordinate Reference System and Dimensionality
+
+The elevation functions derive the vertical reference
+from the CRS associated with the first geometry argument.
+
+Both geometry arguments SHALL use semantically identical
+CRSs, as defined in the CRS compatibility requirements
+of this extension.
+
+No implicit CRS transformation SHALL be performed.
+
+Applications requiring a transformation of one or both
+geometries may perform an explicit transformation using
+`geof:transform` before evaluating an elevation function.
+
+Elevation functions require three-dimensional geometry
+inputs with an interpretable vertical ordinate.
+
+The functions SHALL raise an error if:
+
+* either geometry is two-dimensional;
+* the geometries have different spatial coordinate dimensions;
+* the CRSs of the geometries are not semantically identical;
+* an applicable vertical reference cannot be derived from
+  the CRS;
+* the vertical ordinate or its direction cannot be
+  unambiguously interpreted;
+* either geometry is empty or is a geometry collection.
+
+All other geometry validation requirements defined in
+this extension apply.
+
+A vertical CRS component in a compound CRS is one means
+of providing an interpretable vertical reference.
+
+Ellipsoidal height may be interpreted relative to its
+reference ellipsoid when the CRS explicitly defines
+that height.
+
+Ellipsoidal height SHALL NOT be treated as equivalent
+to orthometric height without an appropriate coordinate
+transformation.
+
+[NOTE]
+====
+Elevation relations are distinct from CRS-axis directional
+relations.
+
+For example, in a CRS in which the third coordinate axis
+represents elevation, `geof:higherThan` may evaluate that
+ordinate, whereas `geof:above` continues to evaluate the
+second coordinate axis.
+
+Similarly, the third coordinate of a geocentric Cartesian
+CRS does not, by itself, represent elevation.
+====
+
+==== Elevation Comparison Tolerance
+
+The elevation functions defined in this clause do not
+require a tolerance argument.
+
+Equality of elevation interval endpoints is evaluated
+using exact equality.
+
+[NOTE]
+====
+In practice, numerical precision, coordinate transformations,
+measurement uncertainty and geometry reconstruction may
+result in small differences between elevations intended
+to be equivalent.
+
+Applications requiring tolerance-based elevation comparisons
+should preprocess their geometries using a suitable tolerance
+consistent with the accuracy, units and intended use of
+the spatial data.
+
+This extension does not prescribe a nonzero elevation
+comparison tolerance.
+====
+
+==== Inverse and Symmetric Relations
+
+The elevation relations `geo:higherThan` and
+`geo:lowerThan` are inverses of each other when evaluated
+within the same vertical reference context.
+
+The relation `geo:sameElevationAs` is symmetric within
+the same vertical reference context.
+
+Consequently, for valid geometry inputs in a common CRS:
+
+[source]
+----
+geof:higherThan(A, B) = geof:lowerThan(B, A)
+
+geof:sameElevationAs(A, B) = geof:sameElevationAs(B, A)
+----
+
+[[req-dir-elevation]]
+[caption="Requirement: "]
+.Elevation Functions
+[cols="1,3"]
+|===
+| Identifier
+| `/req/directional-relations-extension/elevation`
+
+| Statement
+a| Implementations SHALL support the elevation functions
+`geof:higherThan`, `geof:lowerThan` and
+`geof:sameElevationAs` defined in this clause.
+
+Implementations SHALL derive the vertical reference
+from the CRS associated with the first geometry argument.
+
+Implementations SHALL require three-dimensional geometries
+expressed in semantically identical CRSs with an
+interpretable vertical reference.
+
+Implementations SHALL respect the direction and units
+of the elevation ordinate.
+
+Implementations SHALL evaluate elevation relations
+using the minimum and maximum elevations of the
+complete geometries according to the interval
+comparison rules defined in this clause.
+
+Implementations SHALL return false for valid and
+evaluable geometry inputs that do not satisfy the
+requested elevation relationship.
+
+Implementations SHALL raise an error if the applicable
+vertical reference cannot be determined.
+
+Implementations SHALL NOT introduce an implicit
+nonzero elevation comparison tolerance.
+
+Implementations SHALL NOT perform implicit CRS
+transformations.
+|===
